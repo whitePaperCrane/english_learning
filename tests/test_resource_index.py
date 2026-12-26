@@ -122,6 +122,41 @@ class ResourceIndexTests(unittest.TestCase):
         self.assertEqual(self.downloads, [])
         self.assertFalse(self.index_path.exists())
 
+    def test_server_access_gate_does_not_transfer_or_index_material(self):
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        from threading import Thread
+
+        requests = []
+
+        class Gate(BaseHTTPRequestHandler):
+            def do_HEAD(self):
+                requests.append(self.command)
+                self.send_response(int(self.path[1:]))
+                self.end_headers()
+
+            do_GET = do_HEAD
+
+            def log_message(self, *args):
+                pass
+
+        manager = ResourceIndex(self.index_path)
+        with HTTPServer(("127.0.0.1", 0), Gate) as server:
+            worker = Thread(target=server.serve_forever)
+            worker.start()
+            try:
+                for code in (401, 402):
+                    url = f"http://127.0.0.1:{server.server_port}/{code}"
+                    result = manager.handle("下载", self._request(url))
+                    self.assertEqual(result["状态"], "需本人操作")
+                    self.assertEqual(result["入口"], url)
+                    self.assertEqual(result["费用"], "未知")
+                    self.assertFalse(result["已获取"])
+                    self.assertFalse(self.index_path.exists())
+            finally:
+                server.shutdown()
+                worker.join()
+        self.assertEqual(requests, ["HEAD", "HEAD"])
+
     def test_download_is_explicit_and_does_not_implicitly_index(self):
         manager = self._manager(probe=lambda source: True)
         request = self._request("https://example.test/free")

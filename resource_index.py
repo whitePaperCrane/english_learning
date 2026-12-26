@@ -11,6 +11,7 @@ import json
 import os
 import tempfile
 import urllib.parse
+from urllib.error import HTTPError
 import urllib.request
 from pathlib import Path
 from typing import Any, Callable
@@ -126,8 +127,9 @@ class ResourceIndex:
         if access is not None:
             return access
         if _is_url(source):
-            if not self._safe_probe(source):
-                return self._failure("来源地址不可达", source=source)
+            failure = self._probe_failure(request, source)
+            if failure:
+                return failure
         elif not Path(source).expanduser().exists():
             return self._failure("本地位置不存在", source=source)
         record = _record_from(request)
@@ -147,10 +149,13 @@ class ResourceIndex:
             if Path(source).expanduser().exists():
                 return {"状态": "已在本地", "已写入": False, "已获取": False, "位置": source}
             return self._failure("本地位置不存在", source=source)
-        if not self._safe_probe(source):
-            return self._failure("来源地址不可达", source=source)
+        failure = self._probe_failure(request, source)
+        if failure:
+            return failure
         try:
             location = self._downloader(source)
+        except HTTPError as exc:
+            return self._http_failure(request, source, exc)
         except Exception as exc:  # the caller needs the real failure, not a success claim
             return self._failure(f"获取失败: {exc}", source=source)
         return {"状态": "已获取", "已写入": False, "已获取": True, "位置": location}
@@ -182,20 +187,28 @@ class ResourceIndex:
         wanted = _canonical_source(source)
         return any(_canonical_source(str(record.get("来源或本地位置", ""))) == wanted for record in self.list())
 
-    def _safe_probe(self, source: str) -> bool:
+    def _http_failure(self, request, source, error):
+        with error:
+            if error.code in (401, 402):
+                flag = "需登录" if error.code == 401 else "付费"
+                return self._access_result({**request, flag: True}, source)
+            return self._failure(f"来源地址不可达: HTTP {error.code}", source=source)
+
+    def _probe_failure(self, request, source):
         try:
-            return bool(self._probe(source))
+            if self._probe(source):
+                return None
+        except HTTPError as exc:
+            return self._http_failure(request, source, exc)
         except Exception:
-            return False
+            pass
+        return self._failure("来源地址不可达", source=source)
 
     @staticmethod
     def _probe_url(source: str) -> bool:
         request = urllib.request.Request(source, method="HEAD")
-        try:
-            with urllib.request.urlopen(request, timeout=5) as response:
-                return 200 <= response.status < 400
-        except urllib.error.HTTPError as exc:
-            return 200 <= exc.code < 400
+        with urllib.request.urlopen(request, timeout=5) as response:
+            return 200 <= response.status < 400
 
     @staticmethod
     def _download_url(source: str) -> str:
