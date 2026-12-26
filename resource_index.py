@@ -216,4 +216,3 @@ class ResourceIndex:
         if source:
             result["来源或本地位置"] = source
         return result
-

@@ -13,4 +13,5 @@
 !/templates/report.md
 !/resource_index.py
 !/tests/
-!/tests/**
+/tests/*
+!/tests/test_resource_index.py
