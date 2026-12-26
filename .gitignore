@@ -11,3 +11,6 @@
 !/templates/resources.jsonl
 !/templates/events.jsonl
 !/templates/report.md
+!/resource_index.py
+!/tests/
+!/tests/**
