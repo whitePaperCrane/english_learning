@@ -28,7 +28,7 @@
 
 ## 听力推荐
 
-学习者用自然语言请推荐适合其听力的播客、有声书或视频时，按[听力材料分析与推荐](skills/listening-material-recommendation/SKILL.md)执行，不要求输入技能名或命令。只读当前项目已有的 `private/profile.md`、`private/current.md` 和 `private/resources.jsonl`，把兴趣、分别记录的阅读和听力证据及库存交给推荐流程；缺项不臆测。
+学习者用自然语言请推荐适合其听力的播客、有声书或视频时，按[听力材料分析与推荐](skills/listening-material-recommendation/SKILL.md)执行，不要求输入技能名或命令。只读当前项目已有的 `private/profile.md`、`private/current.md` 和 `private/resources.jsonl`；另可只读索引明确关联的项目 private 内材料音频样本，实际测量后说明范围和听辨负担。把兴趣、分别记录的阅读和听力证据及库存交给推荐流程；缺项不臆测。
 
 答复直接列出具体单集或章节及库存中的收听地址，说明时长、文本或字幕、分析依据和用途；缺字段标未知。合成库存只用于演示，标明测试地址不是真实收听入口。只推荐，不下载、登录、写入档案或索引，不制作回音材料，不启动测评。
 
