@@ -13,9 +13,12 @@
 !/templates/report.md
 !/listening_recommendation.py
 !/tests/
+/tests/*
 !/tests/test_listening_recommendation.py
 !/skills/
+/skills/*
 !/skills/listening-material-recommendation/
+/skills/listening-material-recommendation/*
 !/skills/listening-material-recommendation/SKILL.md
 __pycache__/
 *.pyc
