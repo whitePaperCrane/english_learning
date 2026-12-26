@@ -1,0 +1,13 @@
+# 新文件默认仅留本地。已有追踪文件不受影响；公开范围逐个审查。
+/*
+!/.gitignore
+!/AGENTS.md
+!/templates/
+/templates/*
+!/templates/profile.md
+!/templates/current.md
+!/templates/pending.md
+!/templates/plan.md
+!/templates/resources.jsonl
+!/templates/events.jsonl
+!/templates/report.md
