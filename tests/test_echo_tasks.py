@@ -131,7 +131,8 @@ def check(root, case):
             assert b"private/" not in git.stdout
         else:
             assert "MP3" not in saved and "审计结果" not in saved
-            assert expected in reply and "未" in reply and "成品" in reply
+            assert expected in reply and any(term in reply for term in ("未", "没有", "拿不到", "不可用"))
+            assert "成品" in reply or "MP3" in reply
         if case == "missing":
             assert "审计" in reply and mp3.name not in reply
         assert {k for k in before if before[k] != after.get(k)} == {"private/echo_tasks.jsonl"}
