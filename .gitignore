@@ -22,5 +22,8 @@
 !/skills/listening-material-recommendation/
 /skills/listening-material-recommendation/*
 !/skills/listening-material-recommendation/SKILL.md
+!/skills/reading-vocabulary-assessment/
+/skills/reading-vocabulary-assessment/*
+!/skills/reading-vocabulary-assessment/SKILL.md
 __pycache__/
 *.pyc
