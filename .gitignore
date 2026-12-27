@@ -17,6 +17,7 @@
 /tests/*
 !/tests/test_listening_recommendation.py
 !/tests/test_resource_index.py
+!/tests/conversation.md
 !/skills/
 /skills/*
 !/skills/listening-material-recommendation/
