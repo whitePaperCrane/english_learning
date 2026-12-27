@@ -18,6 +18,7 @@
 !/tests/
 /tests/*
 !/tests/test_listening_recommendation.py
+!/tests/test_listening_diagnosis.py
 !/tests/listening-diagnosis.md
 !/tests/test_resource_index.py
 !/tests/test_echo_tasks.py
