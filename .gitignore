@@ -13,10 +13,12 @@
 !/templates/report.md
 !/listening_recommendation.py
 !/listening_diagnosis.py
+!/resource_index.py
 !/tests/
 /tests/*
 !/tests/test_listening_recommendation.py
 !/tests/listening-diagnosis.md
+!/tests/test_resource_index.py
 !/skills/
 /skills/*
 !/skills/listening-material-recommendation/
