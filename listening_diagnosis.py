@@ -237,6 +237,14 @@ def main(action):
             else:
                 event["待验证解释"] = "可能是语流切分困难；下次用陌生同难度片段对比整段与分语群听辨。"
             event["下一步"] += "单题低置信，不定因。" + event["待验证解释"]
+        elif len(hits) == total:
+            items = load(SAMPLES / "items.jsonl")
+            suggested = target(history, items)
+            if suggested != event["难度"]:
+                event["下一步"] = (
+                    f"{stage['辅助']}：理解 {stage['理解']}，停止辅助。"
+                    f"下次可换难度 {suggested} 的陌生片段验证。"
+                )
         save(events, event, summary)
         return
     if action != ("next" if history else "start") or (history and history[-1]["阶段"][-1]["理解"] == "待回答"):
