@@ -21,6 +21,7 @@
 !/tests/test_listening_diagnosis.py
 !/tests/listening-diagnosis.md
 !/tests/test_resource_index.py
+!/tests/test_natural_review.py
 !/tests/test_echo_tasks.py
 !/tests/conversation.md
 !/skills/
